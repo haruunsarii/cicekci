@@ -10,13 +10,15 @@ import {
   MapPin,
   Menu,
   PackageCheck,
+  RotateCcw,
   Settings,
   Shield,
   Tag,
   X,
 } from 'lucide-react'
 import { useStore } from '../../context/StoreContext'
-import { apiRequest } from '../../lib/api'
+import { apiRequest, IS_DEMO_MODE } from '../../lib/api'
+import { resetDemoDatabase } from '../../lib/demoApi'
 import { useAdminAuth } from './AdminAuthContext'
 
 const NAV_ITEMS = [
@@ -43,7 +45,7 @@ export function AdminLayout({
   actions?: React.ReactNode
 }) {
   const { loading, setupRequired, authenticated, admin, refreshStatus } = useAdminAuth()
-  const { showToast } = useStore()
+  const { showToast, refreshStorefront, clearCart, setCustomer } = useStore()
   const location = useLocation()
   const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -63,6 +65,15 @@ export function AdminLayout({
     await apiRequest('/api/admin/auth/logout', { method: 'POST' })
     await refreshStatus()
     showToast('Yönetici oturumu kapatıldı.', 'info')
+    navigate('/yonetim/giris', { replace: true })
+  }
+
+  const handleResetDemo = async () => {
+    resetDemoDatabase()
+    clearCart()
+    setCustomer(null)
+    await Promise.all([refreshStorefront(), refreshStatus()])
+    showToast('Demo verileri başlangıç durumuna sıfırlandı.', 'info')
     navigate('/yonetim/giris', { replace: true })
   }
 
@@ -103,6 +114,16 @@ export function AdminLayout({
           <ExternalLink className="w-4 h-4" />
           <span>Mağazayı Görüntüle</span>
         </Link>
+        {IS_DEMO_MODE && (
+          <button
+            type="button"
+            onClick={() => void handleResetDemo()}
+            className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium text-[#6E655E] hover:bg-[#F3EFE9] hover:text-[#1C1917]"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>Demo Verilerini Sıfırla</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={() => void handleLogout()}

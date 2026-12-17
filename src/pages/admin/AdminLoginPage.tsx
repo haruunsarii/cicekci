@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Lock, Smartphone } from 'lucide-react'
 import { useStore } from '../../context/StoreContext'
-import { apiRequest } from '../../lib/api'
+import { apiRequest, IS_DEMO_MODE } from '../../lib/api'
 import { useAdminAuth } from './AdminAuthContext'
 
 export function AdminLoginPage() {
@@ -172,8 +172,40 @@ export function AdminLoginPage() {
           </form>
         )}
 
-        <div className="text-center pt-2 border-t border-[#EFEAE2]">
-          <Link to="/" className="text-xs text-[#6E655E] hover:text-[#1C1917]">
+        <div className="text-center pt-2 border-t border-[#EFEAE2] space-y-3">
+          {IS_DEMO_MODE && !pendingToken && (
+            <div className="space-y-2.5 text-left">
+              <div className="rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] px-3.5 py-2.5 text-xs text-[#57534E]">
+                <p className="font-semibold text-[#1C1917]">Demo Yönetici Bilgileri</p>
+                <p className="mt-0.5 font-mono text-[11px]">yonetim@cicekci.com · Admin1234!</p>
+              </div>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={async () => {
+                  setError(null)
+                  setSubmitting(true)
+                  try {
+                    await apiRequest('/api/admin/auth/login', {
+                      method: 'POST',
+                      body: JSON.stringify({ email: 'yonetim@cicekci.com', password: 'Admin1234!' }),
+                    })
+                    await refreshStatus()
+                    showToast('Demo yönetim paneline giriş yapıldı.')
+                    navigate('/yonetim/siparisler', { replace: true })
+                  } catch (err) {
+                    setError(err instanceof Error ? err.message : 'Demo girişi yapılamadı.')
+                  } finally {
+                    setSubmitting(false)
+                  }
+                }}
+                className="w-full h-11 rounded-full border border-[#1F3B2E] text-[#1F3B2E] text-xs font-semibold hover:bg-[#E6EFEA] transition-colors disabled:opacity-60"
+              >
+                Tek Tıkla Demo Yönetici Girişi
+              </button>
+            </div>
+          )}
+          <Link to="/" className="inline-block text-xs text-[#6E655E] hover:text-[#1C1917]">
             ← Mağazaya Dön
           </Link>
         </div>

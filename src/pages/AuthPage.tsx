@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Layout } from '../components/Layout'
 import { useStore } from '../context/StoreContext'
-import { apiRequest } from '../lib/api'
+import { apiRequest, IS_DEMO_MODE } from '../lib/api'
 import type { Customer } from '../types'
 
 export function AuthPage({ defaultMode = 'login' }: { defaultMode?: 'login' | 'register' }) {
@@ -202,6 +202,39 @@ export function AuthPage({ defaultMode = 'login' }: { defaultMode?: 'login' | 'r
                 : 'Giriş Yap'}
             </button>
           </form>
+
+          {IS_DEMO_MODE && (
+            <div className="mt-5 pt-5 border-t border-[#EFEAE2] space-y-3">
+              <div className="rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] px-3.5 py-2.5 text-xs text-[#57534E]">
+                <p className="font-semibold text-[#1C1917]">Demo Müşteri Hesabı</p>
+                <p className="mt-0.5 font-mono text-[11px]">demo@cicekci.com · Demo1234!</p>
+              </div>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={async () => {
+                  setError(null)
+                  setSubmitting(true)
+                  try {
+                    const res = await apiRequest<{ customer: Customer }>('/api/auth/login', {
+                      method: 'POST',
+                      body: JSON.stringify({ email: 'demo@cicekci.com', password: 'Demo1234!' }),
+                    })
+                    setCustomer(res.customer)
+                    showToast('Demo müşteri hesabıyla giriş yapıldı!')
+                    navigate(nextUrl, { replace: true })
+                  } catch (err) {
+                    setError(err instanceof Error ? err.message : 'Demo girişi yapılamadı.')
+                  } finally {
+                    setSubmitting(false)
+                  }
+                }}
+                className="w-full h-11 rounded-full border border-[#1F3B2E] text-[#1F3B2E] text-xs font-semibold hover:bg-[#E6EFEA] transition-colors disabled:opacity-60"
+              >
+                Tek Tıkla Demo Müşteri Girişi
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </Layout>

@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { apiRequest } from '../lib/api'
+import { assetUrl } from '../lib/assets'
 import type {
   CartItem,
   Customer,
@@ -245,7 +246,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             productId: 0,
             slug: 'ozel-tasarim',
             name: `Özel Tasarım Buket (${totalStems} Dal)`,
-            imageUrl: dominant?.imageUrl || '/products/bouquet-1.webp',
+            imageUrl: dominant?.imageUrl || assetUrl('/products/bouquet-1.webp'),
             unitPrice,
             colorCode: dominant?.colorCode || '#E8C4CC',
             quantity: 1,

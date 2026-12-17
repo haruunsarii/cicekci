@@ -16,7 +16,7 @@ const AdminRouter = lazy(() => import('./pages/admin/AdminRouter'))
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <StoreProvider>
         <FloralIntroOverlay />
         <RouteTransitionLayer>

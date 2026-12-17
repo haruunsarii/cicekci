@@ -1,12 +1,14 @@
-export class ApiError extends Error {
-  status: number
-  constructor(message: string, status: number) {
-    super(message)
-    this.status = status
-  }
-}
+import { ApiError } from './apiError'
+import { demoApiRequest } from './demoApi'
+
+export { ApiError }
+export const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
 
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (IS_DEMO_MODE) {
+    return demoApiRequest<T>(path, options)
+  }
+
   const headers = new Headers(options.headers)
   if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')

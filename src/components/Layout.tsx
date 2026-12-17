@@ -2,6 +2,7 @@ import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AlertCircle, Flower2, PackageCheck, ShoppingBag, Sparkles, User } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
+import { assetUrl } from '../lib/assets'
 import { formatTRY } from '../lib/format'
 import { CartDrawer } from './CartDrawer'
 
@@ -31,7 +32,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E2D9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Çiçekçi Ana Sayfa">
-            <img src="/logo.svg" alt="Çiçekçi" className="h-9 w-auto" />
+            <img src={assetUrl('/logo.svg')} alt="Çiçekçi" className="h-9 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#57534E]">
