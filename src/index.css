@@ -1,0 +1,578 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-alabaster: #FAF8F5;
+  --color-studio: #F3EFE9;
+  --color-ink: #1C1917;
+  --color-stone-muted: #6E655E;
+  --color-forest: #1F3B2E;
+  --color-forest-hover: #172C22;
+  --color-hairline: #E8E2D9;
+}
+
+@layer base {
+  html {
+    background-color: #FAF8F5;
+    color: #1C1917;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1F3B2E;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 3D Product Stage Animations */
+@keyframes cw-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes cw-shadow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: scale(0.92);
+    opacity: 0.24;
+  }
+}
+
+@keyframes cw-orbit-cw {
+  0% {
+    transform: rotateX(72deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+}
+
+@keyframes cw-orbit-ccw {
+  0% {
+    transform: rotateX(68deg) rotateY(14deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg);
+  }
+}
+
+@keyframes cw-orbit-tilt {
+  0% {
+    transform: rotateX(76deg) rotateY(-12deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(76deg) rotateY(-12deg) rotateZ(360deg);
+  }
+}
+
+@keyframes cw-stage-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0) scale(0.86) rotate(-7deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.02) rotate(1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.cw-float {
+  animation: cw-float 5.2s ease-in-out infinite;
+}
+
+.cw-shadow-pulse {
+  animation: cw-shadow-pulse 5.2s ease-in-out infinite;
+}
+
+.cw-orbit-cw {
+  animation: cw-orbit-cw 22s linear infinite;
+}
+
+.cw-orbit-ccw {
+  animation: cw-orbit-ccw 30s linear infinite;
+}
+
+.cw-orbit-tilt {
+  animation: cw-orbit-tilt 38s linear infinite;
+}
+
+.cw-stage-enter {
+  animation: cw-stage-enter 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Opening Floral Center-Bloom & Route Transition Animations */
+@property --cw-bloom-r {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+@keyframes cw-iris-reveal {
+  0% {
+    --cw-bloom-r: 0%;
+    opacity: 1;
+  }
+  42% {
+    --cw-bloom-r: 0%;
+    opacity: 1;
+  }
+  88% {
+    --cw-bloom-r: 130%;
+    opacity: 1;
+  }
+  100% {
+    --cw-bloom-r: 150%;
+    opacity: 0;
+  }
+}
+
+@keyframes cw-flower-unfurl {
+  0% {
+    opacity: 0;
+    transform: scale(0.15) rotate(-42deg);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.06) rotate(4deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38) rotate(18deg);
+  }
+}
+
+@keyframes cw-petal-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1.05) rotate(var(--rot, 90deg));
+  }
+}
+
+@keyframes cw-ring-expand {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@keyframes cw-wordmark-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  25%,
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Route Entrance Animations */
+@keyframes cw-page-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cw-page-slide {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cw-page-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Route Overlay Effects */
+@keyframes cw-product-ripple {
+  0% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(0.05);
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+@keyframes cw-curtain-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-102%, 0, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes cw-curtain-right {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(102%, 0, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes cw-seal-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75) rotate(-12deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.2) rotate(14deg);
+  }
+}
+
+@keyframes cw-sweep-petal {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12vw, 18vh, 0) scale(0.6) rotate(-25deg);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(105vw, -35vh, 0) scale(1.1) rotate(185deg);
+  }
+}
+
+@keyframes cw-fountain-petal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20vh, 0) scale(0.5) rotate(0deg);
+  }
+  22% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fx, 40px), var(--fy, -78vh), 0) scale(1.05) rotate(var(--frot, 240deg));
+  }
+}
+
+@keyframes cw-leaf-bar {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translate3d(0%, 0, 0);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.cw-intro-veil {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--cw-bloom-r),
+    black calc(var(--cw-bloom-r) + 12%)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--cw-bloom-r),
+    black calc(var(--cw-bloom-r) + 12%)
+  );
+  animation: cw-iris-reveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cw-flower-unfurl {
+  animation: cw-flower-unfurl 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cw-petal-burst {
+  animation: cw-petal-burst 1.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cw-ring-expand {
+  animation: cw-ring-expand 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cw-wordmark-fade {
+  animation: cw-wordmark-fade 1.2s ease-out forwards;
+}
+
+.cw-page-rise {
+  animation: cw-page-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cw-page-slide {
+  animation: cw-page-slide 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cw-page-pop {
+  animation: cw-page-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cw-product-ripple {
+  animation: cw-product-ripple 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cw-curtain-left {
+  animation: cw-curtain-left 0.72s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.cw-curtain-right {
+  animation: cw-curtain-right 0.72s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.cw-seal-fade {
+  animation: cw-seal-fade 0.65s ease-out forwards;
+}
+
+.cw-sweep-petal {
+  animation: cw-sweep-petal 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cw-fountain-petal {
+  animation: cw-fountain-petal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cw-leaf-bar {
+  animation: cw-leaf-bar 0.56s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* In-Page Transitions & Custom Bouquet Stem Bloom */
+@keyframes cw-grid-card-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cw-step-forward {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cw-step-backward {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cw-panel-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cw-stem-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.1) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cw-builder-petal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) scale(0.55) rotate(-20deg);
+  }
+  28% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx, 30px), 85vh, 0) scale(1.05) rotate(var(--brot, 190deg));
+  }
+}
+
+.cw-grid-card-in {
+  animation: cw-grid-card-in 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.cw-step-forward {
+  animation: cw-step-forward 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cw-step-backward {
+  animation: cw-step-backward 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cw-panel-reveal {
+  animation: cw-panel-reveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cw-stem-bloom {
+  animation: cw-stem-bloom 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.cw-builder-petal {
+  animation: cw-builder-petal 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-float,
+  .cw-shadow-pulse,
+  .cw-orbit-cw,
+  .cw-orbit-ccw,
+  .cw-orbit-tilt,
+  .cw-stage-enter,
+  .cw-intro-veil,
+  .cw-flower-unfurl,
+  .cw-petal-burst,
+  .cw-ring-expand,
+  .cw-wordmark-fade,
+  .cw-page-rise,
+  .cw-page-slide,
+  .cw-page-pop,
+  .cw-product-ripple,
+  .cw-curtain-left,
+  .cw-curtain-right,
+  .cw-seal-fade,
+  .cw-sweep-petal,
+  .cw-fountain-petal,
+  .cw-leaf-bar,
+  .cw-grid-card-in,
+  .cw-step-forward,
+  .cw-step-backward,
+  .cw-panel-reveal,
+  .cw-stem-bloom,
+  .cw-builder-petal {
+    animation: none !important;
+  }
+}
+
+/* Isolated print styling for Card Note & Courier Slip printing */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .cw-print-sheet,
+  .cw-print-sheet * {
+    visibility: visible !important;
+  }
+  .cw-print-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 20mm !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .cw-no-print {
+    display: none !important;
+  }
+}
