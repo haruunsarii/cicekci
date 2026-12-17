@@ -30,8 +30,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <header className="sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E8E2D9]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Çiçekçiw Ana Sayfa">
-            <img src="/logo.svg" alt="Çiçekçiw" className="h-9 w-auto" />
+          <Link to="/" className="flex items-center gap-2 shrink-0" aria-label="Çiçekçi Ana Sayfa">
+            <img src="/logo.svg" alt="Çiçekçi" className="h-9 w-auto" />
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#57534E]">
@@ -94,7 +94,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer className="hidden md:block border-t border-[#E8E2D9] bg-white/60">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E655E]">
           <div className="flex items-center gap-3">
-            <span className="font-serif text-base font-semibold text-[#1C1917]">Çiçekçiw</span>
+            <span className="font-serif text-base font-semibold text-[#1C1917]">Çiçekçi</span>
             <span>·</span>
             <span>Antalya Online Çiçek Tasarım & Teslimat</span>
           </div>

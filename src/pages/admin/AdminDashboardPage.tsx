@@ -235,7 +235,7 @@ export function AdminDashboardPage() {
                               <a
                                 href={buildWhatsAppUrl(
                                   order.recipientPhone,
-                                  `Merhaba ${order.recipientName}, Çiçekçiw teslimatınız (${order.orderNumber}) için yazıyoruz.`
+                                  `Merhaba ${order.recipientName}, Çiçekçi teslimatınız (${order.orderNumber}) için yazıyoruz.`
                                 )}
                                 target="_blank"
                                 rel="noopener noreferrer"

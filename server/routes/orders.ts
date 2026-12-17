@@ -77,7 +77,7 @@ function generateOrderNumber(): string {
   const m = String(now.getMonth() + 1).padStart(2, '0')
   const d = String(now.getDate()).padStart(2, '0')
   const rand = crypto.randomInt(1000, 9999)
-  return `CW-${y}${m}${d}-${rand}`
+  return `CC-${y}${m}${d}-${rand}`
 }
 
 export function hydrateOrderDetails(orderIds: number[]) {

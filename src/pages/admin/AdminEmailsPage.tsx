@@ -55,7 +55,7 @@ export function AdminEmailsPage() {
               E-posta Bildirimleri ve Şablon Önizlemeleri
             </h1>
             <p className="text-xs text-[#6E655E] mt-0.5">
-              Sipariş durum değişikliklerinde ve teslimat sonrasında gönderilen Çiçekçiw e-postaları.
+              Sipariş durum değişikliklerinde ve teslimat sonrasında gönderilen Çiçekçi e-postaları.
             </p>
           </div>
           <span

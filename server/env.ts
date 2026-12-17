@@ -5,7 +5,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   APP_URL: z.string().url().default('http://localhost:5173'),
-  DATABASE_PATH: z.string().min(1).default('./data/cicekciw.sqlite'),
+  DATABASE_PATH: z.string().min(1).default('./data/cicekci.sqlite'),
   SESSION_SECRET: z.string().min(32, 'SESSION_SECRET en az 32 karakter olmalıdır'),
   ADMIN_SETUP_EMAIL: z.string().email('ADMIN_SETUP_EMAIL geçerli bir e-posta olmalıdır'),
   SMTP_HOST: z.string().optional().default(''),
@@ -17,7 +17,7 @@ const envSchema = z.object({
     .transform((v) => ['1', 'true', 'yes', 'on'].includes(v.trim().toLowerCase())),
   SMTP_USER: z.string().optional().default(''),
   SMTP_PASS: z.string().optional().default(''),
-  SMTP_FROM: z.string().optional().default('Çiçekçiw <siparis@cicekciw.com>'),
+  SMTP_FROM: z.string().optional().default('Çiçekçi <siparis@cicekci.com>'),
 })
 
 const parsed = envSchema.safeParse(process.env)

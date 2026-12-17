@@ -35,7 +35,7 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
           <tr>
             <td style="padding:28px 32px 20px 32px;border-bottom:1px solid #EFEAE2;text-align:center;">
               <div style="display:inline-block;padding:6px 14px;border:1px solid #1F3B2E;border-radius:999px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#1F3B2E;margin-bottom:10px;">ANTALYA</div>
-              <div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:600;letter-spacing:0.03em;color:#1F3B2E;">Çiçekçiw</div>
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:600;letter-spacing:0.03em;color:#1F3B2E;">Çiçekçi</div>
             </td>
           </tr>
           <tr>
@@ -45,7 +45,7 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
           </tr>
           <tr>
             <td style="padding:20px 32px;background-color:#F3EFE9;border-top:1px solid #E8E2D9;text-align:center;font-size:12px;line-height:1.6;color:#78716C;">
-              Bu e-posta Çiçekçiw Antalya online sipariş sistemi tarafından gönderilmiştir.<br />
+              Bu e-posta Çiçekçi Antalya online sipariş sistemi tarafından gönderilmiştir.<br />
               Sorularınız için müşteri panelinizden bize kolayca ulaşabilirsiniz.
             </td>
           </tr>
@@ -93,7 +93,7 @@ export function buildOrderEmail(
 
   const headings: Record<OrderEmailTemplateKey, { subject: string; headline: string; intro: string }> = {
     order_received: {
-      subject: `Siparişiniz alındı (#${ctx.orderNumber}) — Çiçekçiw`,
+      subject: `Siparişiniz alındı (#${ctx.orderNumber}) — Çiçekçi`,
       headline: 'Siparişiniz alındı',
       intro:
         ctx.paymentMethod === 'iban'
@@ -101,17 +101,17 @@ export function buildOrderEmail(
           : 'Siparişinizi başarıyla aldık. Ekibimiz belirlediğiniz teslimat zamanı için hazırlıklara başlayacaktır.',
     },
     payment_confirmed: {
-      subject: `Ödemeniz onaylandı (#${ctx.orderNumber}) — Çiçekçiw`,
+      subject: `Ödemeniz onaylandı (#${ctx.orderNumber}) — Çiçekçi`,
       headline: 'Ödemeniz onaylandı',
       intro: 'Havale / EFT ödemeniz tarafımıza ulaştı ve onaylandı. Çiçekleriniz seçtiğiniz zaman aralığı için sıraya alındı.',
     },
     preparing: {
-      subject: `Çiçekleriniz hazırlanıyor (#${ctx.orderNumber}) — Çiçekçiw`,
+      subject: `Çiçekleriniz hazırlanıyor (#${ctx.orderNumber}) — Çiçekçi`,
       headline: 'Çiçekleriniz hazırlanıyor',
       intro: 'Çiçek tasarımcılarımız buketinizi en taze çiçeklerle özenle hazırlamaya başladı.',
     },
     on_the_way: {
-      subject: `Çiçekleriniz yola çıktı (#${ctx.orderNumber}) — Çiçekçiw`,
+      subject: `Çiçekleriniz yola çıktı (#${ctx.orderNumber}) — Çiçekçi`,
       headline: 'Çiçekleriniz yola çıktı',
       intro: 'Hazırlanan aranjmanınız özel teslimat aracımızla alıcı adresine doğru yola çıktı.',
     },
@@ -119,7 +119,7 @@ export function buildOrderEmail(
       subject: `Çiçekleriniz teslim edildi (#${ctx.orderNumber}) — Deneyiminizi paylaşın`,
       headline: 'Çiçekleriniz teslim edildi',
       intro:
-        'Siparişiniz alıcısına güvenle teslim edildi. Çiçekçiw deneyiminiz hakkındaki düşünceleriniz bizim için çok değerli.',
+        'Siparişiniz alıcısına güvenle teslim edildi. Çiçekçi deneyiminiz hakkındaki düşünceleriniz bizim için çok değerli.',
     },
   }
 
@@ -195,7 +195,7 @@ export function buildAdminOtpEmail(email: string, code: string): { subject: stri
     </p>
   `
   return {
-    subject: 'Çiçekçiw Yönetici Kurulum Doğrulama Kodu',
+    subject: 'Çiçekçi Yönetici Kurulum Doğrulama Kodu',
     html: wrapEmailLayout('Yönetici Kurulum Kodu', bodyHtml),
   }
 }

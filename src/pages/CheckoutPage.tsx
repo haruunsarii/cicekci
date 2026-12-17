@@ -813,7 +813,7 @@ export function CheckoutPage() {
               {/* Canlı Pamuklu Kart Önizlemesi */}
               <div className="rounded-xl bg-[#FAF6EE] border border-[#E6DFD2] p-4 sm:p-5 text-center shadow-inner relative">
                 <p className="font-serif text-[11px] tracking-[0.22em] uppercase text-[#1F3B2E]/80 mb-2">
-                  Çiçekçiw Atelier
+                  Çiçekçi Atelier
                 </p>
                 <p className="font-serif italic text-sm sm:text-base text-[#1C1917] leading-relaxed min-h-[2.75rem] whitespace-pre-wrap">
                   {cardNote.trim()

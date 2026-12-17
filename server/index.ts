@@ -98,7 +98,7 @@ app.use(
     res: express.Response,
     _next: express.NextFunction
   ) => {
-    console.error('[Çiçekçiw Sunucu Hatası]', err)
+    console.error('[Çiçekçi Sunucu Hatası]', err)
     if (!res.headersSent) {
       res.status(500).json({
         error: 'İşlem sırasında beklenmeyen bir sorun oluştu. Lütfen tekrar deneyin.',
@@ -108,5 +108,5 @@ app.use(
 )
 
 app.listen(env.PORT, () => {
-  console.info(`Çiçekçiw API sunucusu http://localhost:${env.PORT} adresinde çalışıyor (${env.NODE_ENV}).`)
+  console.info(`Çiçekçi API sunucusu http://localhost:${env.PORT} adresinde çalışıyor (${env.NODE_ENV}).`)
 })

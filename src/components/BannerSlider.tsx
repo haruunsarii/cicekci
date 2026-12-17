@@ -63,7 +63,7 @@ export function BannerSlider({ banners }: BannerSliderProps) {
             <div key={banner.id} className="w-full shrink-0 aspect-[16/7] sm:aspect-[21/7] max-h-[340px]">
               <img
                 src={banner.image_url}
-                alt={banner.alt_text || 'Çiçekçiw özel gün aranjmanı'}
+                alt={banner.alt_text || 'Çiçekçi özel gün aranjmanı'}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 fetchPriority={idx === 0 ? 'high' : 'auto'}
                 decoding="async"

@@ -81,7 +81,7 @@ export function AdminLoginPage() {
             {pendingToken ? <Smartphone className="w-6 h-6" /> : <Lock className="w-6 h-6" />}
           </div>
           <h1 className="font-serif text-3xl font-semibold text-[#1C1917]">
-            {pendingToken ? '2 Faktörlü Doğrulama' : 'Çiçekçiw Yönetim'}
+            {pendingToken ? '2 Faktörlü Doğrulama' : 'Çiçekçi Yönetim'}
           </h1>
           <p className="text-xs text-[#6E655E]">
             {pendingToken

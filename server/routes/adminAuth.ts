@@ -94,7 +94,7 @@ adminAuthRouter.post('/setup/request-code', async (req, res) => {
   })
 
   if (env.NODE_ENV !== 'production' && sendResult.status === 'preview') {
-    console.info(`[Çiçekçiw Yerel Kurulum] ${email} için tek kullanımlık doğrulama kodu: ${code}`)
+    console.info(`[Çiçekçi Yerel Kurulum] ${email} için tek kullanımlık doğrulama kodu: ${code}`)
   }
 
   writeAuditLog({
@@ -337,7 +337,7 @@ adminAuthRouter.post('/auth/login-2fa', (req, res) => {
   }
 
   const totp = new OTPAuth.TOTP({
-    issuer: 'Çiçekçiw',
+    issuer: 'Çiçekçi',
     label: admin.email,
     algorithm: 'SHA1',
     digits: 6,
@@ -383,7 +383,7 @@ adminAuthRouter.post('/auth/2fa/setup', requireAdmin, async (req: AuthedAdminReq
   const admin = req.admin!
   const secret = new OTPAuth.Secret({ size: 20 })
   const totp = new OTPAuth.TOTP({
-    issuer: 'Çiçekçiw',
+    issuer: 'Çiçekçi',
     label: admin.email,
     algorithm: 'SHA1',
     digits: 6,
@@ -427,7 +427,7 @@ adminAuthRouter.post('/auth/2fa/verify', requireAdmin, (req: AuthedAdminRequest,
   }
 
   const totp = new OTPAuth.TOTP({
-    issuer: 'Çiçekçiw',
+    issuer: 'Çiçekçi',
     label: req.admin!.email,
     algorithm: 'SHA1',
     digits: 6,

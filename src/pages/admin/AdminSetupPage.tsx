@@ -107,7 +107,7 @@ export function AdminSetupPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="yonetim@cicekciw.local"
+                placeholder="yonetim@cicekci.local"
                 className="w-full h-11 px-3.5 rounded-xl border border-[#E8E2D9] bg-[#FAF8F5] text-sm"
               />
             </div>

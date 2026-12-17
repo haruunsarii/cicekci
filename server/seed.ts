@@ -17,7 +17,7 @@ export function seedDatabase(): void {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       1,
-      'Çiçekçiw',
+      'Çiçekçi',
       '+90 555 000 00 00',
       '905550000000',
       '09:00',
@@ -27,12 +27,19 @@ export function seedDatabase(): void {
       JSON.stringify(['09:00-12:00', '12:00-15:00', '15:00-18:00']),
       'TR12 0006 2000 0000 0006 2987 41',
       'Garanti BBVA',
-      'Çiçekçiw Çiçekçilik Tic. Ltd. Şti.',
+      'Çiçekçi Çiçekçilik Tic. Ltd. Şti.',
       1,
       'Şu anda online sipariş alamıyoruz.',
       now
     )
   }
+
+  db.prepare(
+    `UPDATE store_settings SET store_name = 'Çiçekçi', updated_at = ? WHERE store_name = 'Çiçekçiw'`
+  ).run(now)
+  db.prepare(
+    `UPDATE store_settings SET account_holder = 'Çiçekçi Çiçekçilik Tic. Ltd. Şti.', updated_at = ? WHERE account_holder = 'Çiçekçiw Çiçekçilik Tic. Ltd. Şti.'`
+  ).run(now)
 
   const bannersCount = (db.prepare('SELECT COUNT(*) as c FROM banners').get() as { c: number }).c
   if (bannersCount === 0) {

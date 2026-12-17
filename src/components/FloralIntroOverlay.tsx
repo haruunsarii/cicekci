@@ -104,7 +104,7 @@ export function FloralIntroOverlay() {
         </svg>
 
         <span className="mt-3 font-serif text-xl sm:text-2xl font-semibold tracking-wide text-[#1F3B2E] cw-wordmark-fade">
-          Çiçekçiw
+          Çiçekçi
         </span>
       </div>
     </div>

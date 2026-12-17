@@ -69,7 +69,7 @@ export function AdminLayout({
   const navContent = (
     <div className="flex flex-col h-full">
       <div className="p-5 border-b border-[#E8E2D9]">
-        <p className="font-serif text-2xl font-semibold text-[#1F3B2E]">Çiçekçiw</p>
+        <p className="font-serif text-2xl font-semibold text-[#1F3B2E]">Çiçekçi</p>
         <p className="text-xs text-[#6E655E] mt-0.5 truncate">{admin.name}</p>
       </div>
 
@@ -124,7 +124,7 @@ export function AdminLayout({
 
       {/* Mobile Header */}
       <header className="cw-no-print lg:hidden sticky top-0 z-30 h-14 px-4 bg-white border-b border-[#E8E2D9] flex items-center justify-between">
-        <span className="font-serif text-xl font-semibold text-[#1F3B2E]">Çiçekçiw Yönetim</span>
+        <span className="font-serif text-xl font-semibold text-[#1F3B2E]">Çiçekçi Yönetim</span>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}

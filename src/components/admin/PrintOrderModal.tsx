@@ -47,7 +47,7 @@ export function PrintOrderModal({ order, mode, onClose }: PrintOrderModalProps) 
           {mode === 'card' ? (
             <div className="cw-print-sheet bg-[#FAF6EE] border-2 border-[#D8CEBE] rounded-2xl p-8 text-center space-y-5 shadow-sm">
               <p className="font-serif text-xs tracking-[0.26em] uppercase text-[#1F3B2E]">
-                ÇİÇEKÇİW ATELIER · ANTALYA
+                ÇİÇEKÇİ ATELIER · ANTALYA
               </p>
               <div className="w-12 h-px bg-[#C7BCAA] mx-auto" />
               <p className="font-serif italic text-xl leading-relaxed text-[#1C1917] whitespace-pre-wrap min-h-[5rem] flex items-center justify-center">
@@ -67,7 +67,7 @@ export function PrintOrderModal({ order, mode, onClose }: PrintOrderModalProps) 
             <div className="cw-print-sheet bg-white border border-[#D8CEBE] rounded-xl p-6 space-y-4 text-xs text-[#1C1917]">
               <div className="flex items-start justify-between border-b border-[#EFEAE2] pb-3">
                 <div>
-                  <p className="font-serif text-lg font-semibold text-[#1F3B2E]">ÇİÇEKÇİW</p>
+                  <p className="font-serif text-lg font-semibold text-[#1F3B2E]">ÇİÇEKÇİ</p>
                   <p className="text-[11px] text-[#6E655E]">Kurye Teslimat Fişi</p>
                 </div>
                 <div className="text-right">

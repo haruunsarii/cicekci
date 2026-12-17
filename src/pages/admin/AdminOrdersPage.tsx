@@ -318,7 +318,7 @@ export function AdminOrdersPage() {
                         <a
                           href={buildWhatsAppUrl(
                             order.senderPhone,
-                            `Merhaba ${order.senderName}, #${order.orderNumber} nolu Çiçekçiw siparişiniz hakkında yazıyoruz.`
+                            `Merhaba ${order.senderName}, #${order.orderNumber} nolu Çiçekçi siparişiniz hakkında yazıyoruz.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -347,7 +347,7 @@ export function AdminOrdersPage() {
                         <a
                           href={buildWhatsAppUrl(
                             order.recipientPhone,
-                            `Merhaba ${order.recipientName}, Çiçekçiw teslimatınız (#${order.orderNumber}) hakkında ulaşmak istedik.`
+                            `Merhaba ${order.recipientName}, Çiçekçi teslimatınız (#${order.orderNumber}) hakkında ulaşmak istedik.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"

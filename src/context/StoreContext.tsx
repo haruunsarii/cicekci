@@ -56,7 +56,7 @@ interface StoreContextValue {
   showToast: (text: string, type?: 'success' | 'error' | 'info') => void
 }
 
-const CART_STORAGE_KEY = 'cicekciw_cart_v1'
+const CART_STORAGE_KEY = 'cicekci_cart_v1'
 
 const StoreContext = createContext<StoreContextValue | null>(null)
 

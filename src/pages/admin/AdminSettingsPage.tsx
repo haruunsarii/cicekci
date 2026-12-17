@@ -11,7 +11,7 @@ export function AdminSettingsPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
 
-  const [storeName, setStoreName] = useState('Çiçekçiw')
+  const [storeName, setStoreName] = useState('Çiçekçi')
   const [phone, setPhone] = useState('')
   const [whatsapp, setWhatsapp] = useState('')
   const [openTime, setOpenTime] = useState('09:00')
